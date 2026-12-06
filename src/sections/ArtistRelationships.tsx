@@ -16,10 +16,11 @@ const relationships: Brand[] = [
 ]
 
 const instruments: Brand[] = [
-  { name: 'Strandberg' },
+  { name: 'Gibson' },
   { name: 'ESP' },
   { name: 'Caparison' },
-  { name: 'Gibson' },
+  { name: 'Mayones' },
+  { name: 'Strandberg' },
 ]
 
 function BrandName({ brand }: { brand: Brand }) {
@@ -70,6 +71,7 @@ function ArtistRelationships() {
                     className="artist-relationships__link"
                   >
                     View official artist profile <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
               </article>

@@ -88,3 +88,15 @@ References:
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [W3C: Understanding conformance](https://www.w3.org/WAI/WCAG22/Understanding/conformance)
 - [W3C: Conformance evaluation](https://www.w3.org/WAI/test-evaluate/conformance/)
+
+
+## Follow-up: redundant album announcements
+
+User VoiceOver testing found that discography links repeated the artist and album
+name through both image alternative text and visible card copy. Album images now
+have empty alt text because the adjacent artist and title provide their identity.
+Each album link derives its accessible name from the visible artist, title, and
+credits, with a screen-reader-only suffix for Spotify and new-tab behavior. Visible headings and credits remain
+available when reading the page. A regression test checks all five album links.
+Actual VoiceOver announcements still need a user retest; browser accessible-name
+assertions cannot establish the exact speech produced by VoiceOver.

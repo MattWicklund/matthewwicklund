@@ -102,3 +102,56 @@ test('forced colors retains a visible keyboard focus outline', async ({ page }) 
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
   expect(await page.locator(':focus').evaluate((element) => getComputedStyle(element).outlineStyle)).toBe('solid')
 })
+
+
+test('album links announce each artist and title once and identify their destination', async ({ page }) => {
+  await page.goto('/')
+  const albums = [
+    ['Himsa', 'Hail Horror'],
+    ['Warrel Dane', 'Praises to the War Machine'],
+    ['God Forbid', 'Equilibrium'],
+    ['Ghost Ship Octavius', 'Ghost Ship Octavius'],
+    ['Ghost Ship Octavius', 'Delirium'],
+  ]
+  for (const [index, [artist, title]] of albums.entries()) {
+    const credit = index < 3
+      ? 'Guitar · Songwriting · Composition'
+      : 'Guitar · Songwriting · Composition · Production'
+    const link = page.getByRole('link', {
+      name: `${artist} ${title} ${credit} on Spotify (opens in a new tab)`,
+      exact: true,
+    })
+    await expect(link).toHaveCount(1)
+    await expect(link).toHaveAttribute('href', /^https:\/\/open\.spotify\.com\/album\//)
+    await expect(link.getByRole('img')).toHaveCount(0)
+    await expect(link.getByRole('heading', { name: title, exact: true })).toBeVisible()
+  }
+})
+
+
+test('album focus uses one outline around the complete card', async ({ page }) => {
+  await page.goto('/')
+  const card = page.locator('.music__release-card--linked').nth(1)
+  await card.focus()
+  await expect(card).toBeFocused()
+  await expect(card).toHaveCSS('outline-style', 'solid')
+  await expect(card.locator('.music__release-artwork')).toHaveCSS('outline-style', 'none')
+  const extraSpace = await card.evaluate((element) => {
+    const cardBox = element.getBoundingClientRect()
+    const copyBox = element.querySelector('.music__release-copy')!.getBoundingClientRect()
+    return cardBox.bottom - copyBox.bottom
+  })
+  expect(Math.abs(extraSpace)).toBeLessThanOrEqual(1)
+})
+
+
+test('every new-tab link includes an explicit warning in its accessible name', async ({ page }) => {
+  await page.goto('/')
+  const links = page.locator('a[target="_blank"]')
+  expect(await links.count()).toBeGreaterThan(0)
+  for (const link of await links.all()) {
+    await expect(link).toHaveAccessibleName(/opens in a new tab/i)
+  }
+  await expect(page.locator('.music__featured-video'))
+    .toHaveAccessibleName(/Fortin Nameless Suite.*opens in a new tab/i)
+})

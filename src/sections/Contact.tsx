@@ -28,6 +28,7 @@ function Contact() {
             >
               LinkedIn
               <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
 
             <a
@@ -37,6 +38,7 @@ function Contact() {
             >
               GitHub
               <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
 
             <a
@@ -46,6 +48,7 @@ function Contact() {
             >
               Neural DSP Artist Profile
               <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>

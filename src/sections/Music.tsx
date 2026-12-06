@@ -87,7 +87,7 @@ function ReleaseArtwork({ release }: { release: Release }) {
     return (
       <img
         src={release.artwork}
-        alt={`${release.artist} — ${release.title} album cover`}
+        alt=""
         className="music__release-image"
         loading="lazy"
       />
@@ -165,6 +165,7 @@ function Music() {
               className="music__link"
             >
               View Official Artist Profile →
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </article>
 
@@ -210,6 +211,7 @@ function Music() {
                   className="music__link"
                 >
                   Ghost Ship Octavius on Spotify <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
               <li>
@@ -220,6 +222,7 @@ function Music() {
                   className="music__link"
                 >
                   Warrel Dane on Spotify <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
               <li>
@@ -230,6 +233,7 @@ function Music() {
                   className="music__link"
                 >
                   God Forbid on Spotify <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
               <li>
@@ -240,6 +244,7 @@ function Music() {
                   className="music__link"
                 >
                   Himsa on Spotify <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             </ul>
@@ -276,6 +281,7 @@ function Music() {
                   className="music__release-card music__release-card--linked"
                 >
                   {content}
+                  <span className="sr-only">on Spotify (opens in a new tab)</span>
                 </a>
               ) : (
                 <article
@@ -312,6 +318,7 @@ function Music() {
                 <p>{featuredVideo.context}</p>
                 <span className="music__watch-link">Watch performance ↗</span>
               </div>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
 
@@ -333,6 +340,7 @@ function Music() {
                   <h4>{video.title}</h4>
                   <p>{video.context}</p>
                 </div>
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
           </div>
