@@ -12,8 +12,9 @@ function Navbar() {
           />
         </a>
 
-        <nav>
+        <nav aria-label="Main">
           <a href="#engineering">Engineering</a>
+          <a href="#accessibility">Accessibility</a>
           <a href="#music">Music</a>
           <a href="#contact">Contact</a>
         </nav>
