@@ -86,8 +86,12 @@ export default function Accessibility() {
                 >
                   Discuss your project <span aria-hidden="true">↗</span>
                 </a>
-                <a className="accessibility__button" href="#accessibility-experience">
-                  View my experience
+                <a
+                  className="accessibility__button"
+                  href="https://accessibility.matthewwicklund.com"
+                >
+                  Explore Accessibility Lab
+                  <span aria-hidden="true">↗</span>
                 </a>
               </div>
               <p className="accessibility__cta-note">
