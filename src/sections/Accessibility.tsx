@@ -87,7 +87,7 @@ export default function Accessibility() {
                   Discuss your project <span aria-hidden="true">↗</span>
                 </a>
                 <a
-                  className="accessibility__button"
+                  className="accessibility__button accessibility__button--secondary"
                   href="https://accessibility.matthewwicklund.com"
                 >
                   Explore Accessibility Lab
