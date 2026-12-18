@@ -152,7 +152,20 @@ export default function Accessibility() {
         <section className="accessibility__process" aria-labelledby="accessibility-process-title">
           <div>
             <p className="engineering__kicker">Working together</p>
-            <h3 id="accessibility-process-title">From audit to implementation.</h3>
+            <h3 id="accessibility-process-title">
+              From audit to implementation.
+            </h3>
+            <p className="accessibility__process-description">
+              Experience this process firsthand in my interactive
+              Accessibility Lab.
+            </p>
+            <a
+              className="accessibility__button accessibility__button--secondary"
+              href="https://accessibility.matthewwicklund.com"
+            >
+              Explore Accessibility Lab
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <ol className="accessibility__steps">
             {process.map(([title, description]) => (

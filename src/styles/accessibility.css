@@ -127,6 +127,12 @@
   letter-spacing: -0.03em;
 }
 
+.accessibility__process-description {
+  margin-block: var(--space-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
 .accessibility__steps {
   margin: 0;
   padding-left: 2rem;
